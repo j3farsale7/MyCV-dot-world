@@ -1,0 +1,84 @@
+/* src/components/PageComponents/ResumeCanvas/ResumeCanvas.module.css */
+.canvas {
+  width: 100%;
+  min-height: 100vh;
+  padding: var(--space-6);
+  background: var(--bg-primary);
+  box-sizing: border-box;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.canvas[data-mobile="true"] {
+  overflow: hidden;
+  padding: var(--space-2);
+  /* Allow pinch-to-zoom on mobile */
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.paper {
+  width: var(--a4-width);
+  min-height: var(--a4-height);
+  /* margin: 0 auto; */
+  padding: var(--a4-margin);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  box-sizing: border-box;
+  border-radius: 4px;
+  transition: background var(--transition-medium), color var(--transition-medium);
+  flex-shrink: 0;
+}
+
+.sectionSlot {
+  display: block;
+}
+
+.sectionSlot[data-section-visible='false'] {
+  display: none;
+}
+
+/* ── Mobile: scaled A4 fits viewport ── */
+@media (max-width: 480px) {
+  .canvas {
+    padding: var(--space-2);
+    min-height: auto;
+    overflow-x: auto; /* ← Allow horizontal scroll */
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .paper {
+    width: var(--a4-width);
+    transform: scale(var(--mobile-scale, 1));
+    transform-origin: top center;
+    margin: 0 auto var(--space-4); /*notenote*/
+    /* Prevent clipping */
+    will-change: transform;
+    backface-visibility: hidden;
+  }
+}
+
+/* ── Print ── */
+@media print {
+  .canvas {
+    min-height: auto;
+    padding: 0;
+    background: white;
+  }
+  .paper {
+    width: var(--a4-width);
+    min-height: var(--a4-height);
+    margin: 0;
+    padding: var(--a4-margin);
+    box-shadow: none;
+    border-radius: 0;
+  }
+}
+
+.mobileViewportWrapper {
+  overflow: visible !important;
+  padding: 12px; /* Prevents the scaled corners from touching the screen edges */
+}

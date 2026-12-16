@@ -1,0 +1,6 @@
+.appShell {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  transition: background var(--transition-medium);
+}
+.content { min-width: 0; }

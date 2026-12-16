@@ -1,0 +1,21 @@
+# dependencies
+/node_modules
+/.next/
+/data
+/tempData
+/logs/
+
+.env*
+.env.local
+.env.selfhost
+
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+cvds_folder_contents.txt
+src_folder_contents.txt
+tree.txt
+
+/data/whatsapp-auth/

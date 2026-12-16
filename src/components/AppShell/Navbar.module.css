@@ -1,0 +1,351 @@
+/* src/components/AppShell/Navbar.module.css */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  min-height: 54px;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .navbar {
+  background: rgba(18, 20, 24, 0.9);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.leftArea,
+.rightArea {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-shrink: 1;
+}
+
+/* .leftArea, .centerArea, .rightArea { min-width: 0; display: flex; align-items: center; } */
+.leftArea { justify-content: flex-start; margin-left: 15px; margin-right: -15px;;}
+/* .centerArea { justify-content: center; } */
+.rightArea { justify-content: flex-end; gap: 8px; }
+
+.centerArea {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 0;
+  max-width: calc(100% - 400px); /* Prevents overlap with left/right areas */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: auto;
+}
+/*.brand { min-width: 0; display: inline-flex; align-items: center; gap: 8px; color: rgba(0, 0, 0, 0.86); text-decoration: none; }
+[data-theme="dark"] .brand { color: rgba(255, 255, 255, 0.86); }*/
+/*.logoMark { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 10px; background: rgba(0, 122, 255, 0.09); color: rgba(0, 80, 180, 0.95); font-size: 13px; line-height: 1; font-weight: 800; letter-spacing: 0.04em; animation: logoFloat 3.2s ease-in-out infinite; }*/
+/* .brandText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; line-height: 1.2; font-weight: 800; letter-spacing: 0.01em; } */
+.centerActions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  overflow: visible;
+}
+.centerButton { border: none; outline: none; cursor: pointer; min-width: 32px; height: 32px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(0, 0, 0, 0.045); color: rgba(0, 0, 0, 0.72); font-size: 12px; font-weight: 600; white-space: nowrap; transition: background 0.15s ease; }
+[data-theme="dark"] .centerButton { background: rgba(255, 255, 255, 0.09); color: rgba(255, 255, 255, 0.72); }
+.centerButton:hover { background: rgba(0, 122, 255, 0.09); }
+[data-theme="dark"] .centerButton:hover { background: rgba(255, 255, 255, 0.14); }
+.downloadDropdown { position: relative; display: inline-block; }
+/* Download button now matches centerButton exactly, with extra gap for the arrow */
+.downloadButton {
+border: none; outline: none; cursor: pointer;
+min-width: 32px; height: 32px; padding: 0 10px;
+display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+border-radius: 8px; background: rgba(0, 0, 0, 0.045);
+color: rgba(0, 0, 0, 0.72); font-size: 12px; font-weight: 600;
+white-space: nowrap; transition: background 0.15s ease;
+}
+[data-theme="dark"] .downloadButton { background: rgba(255, 255, 255, 0.09); color: rgba(255, 255, 255, 0.72); }
+.downloadButton:hover { background: rgba(0, 122, 255, 0.09); }
+[data-theme="dark"] .downloadButton:hover { background: rgba(255, 255, 255, 0.14); }
+/* Open state shade – identical to hamburgerOpen */
+.downloadButtonOpen { background: rgba(0, 0, 0, 0.08); }
+[data-theme="dark"] .downloadButtonOpen { background: rgba(255, 255, 255, 0.14); }
+.dropdownArrow { font-size: 8px; line-height: 1; opacity: 0.7; }
+.dropdownMenu { position: absolute; top: 100%; right: 0; margin-top: 4px; display: none; flex-direction: column; min-width: 100px; border-radius: 8px; background: white; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); overflow: hidden; z-index: 70; }
+[data-theme="dark"] .dropdownMenu { background: rgba(30, 36, 44, 0.98); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+.downloadDropdown:hover .dropdownMenu,
+.downloadDropdown.isOpen .dropdownMenu { display: flex; }
+.dropdownMenu button { border: none; outline: none; cursor: pointer; padding: 8px 12px; background: transparent; color: rgba(0, 0, 0, 0.72); font: inherit; font-size: 12px; font-weight: 600; text-align: left; transition: background 0.1s ease; }
+[data-theme="dark"] .dropdownMenu button { color: rgba(255, 255, 255, 0.72); }
+.dropdownMenu button:hover { background: rgba(0, 122, 255, 0.09); }
+[data-theme="dark"] .dropdownMenu button:hover { background: rgba(255, 255, 255, 0.09); }
+.navLinks { display: flex; align-items: center; flex-wrap: nowrap; gap: 2px; }
+.navLink { border: none; outline: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; padding: 6px 10px; background: rgba(0, 0, 0, 0.045); color: rgba(0, 0, 0, 0.72); font: inherit; font-size: 12px; font-weight: 700; text-decoration: none; transition: background 0.15s ease; }
+[data-theme="dark"] .navLink { background: rgba(255, 255, 255, 0.09); color: rgba(255, 255, 255, 0.72); }
+.navLink:hover { background: rgba(0, 122, 255, 0.09); }
+[data-theme="dark"] .navLink:hover { background: rgba(255, 255, 255, 0.14); }
+.navButton { border: none; outline: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; padding: 6px 10px; background: rgba(255, 59, 48, 0.09); color: rgba(160, 20, 20, 0.95); font: inherit; font-size: 12px; font-weight: 700; transition: background 0.15s ease; }
+.navButton:hover { background: rgba(255, 59, 48, 0.14); }
+.userEmail { max-width: 220px; overflow-wrap: anywhere; word-break: break-word; white-space: normal; color: rgba(0, 0, 0, 0.62); font-size: 12px; line-height: 1.35; text-align: right; }
+[data-theme="dark"] .userEmail { color: rgba(255, 255, 255, 0.62); }
+.hamburger { display: none; background: none; border: none; font-size: 24px; cursor: pointer; color: rgba(0, 0, 0, 0.72); padding: 8px; line-height: 1; border-radius: 8px; transition: background 0.15s ease; }
+[data-theme="dark"] .hamburger { color: rgba(255, 255, 255, 0.72); }
+.hamburgerOpen { background: rgba(0, 0, 0, 0.08); }
+[data-theme="dark"] .hamburgerOpen { background: rgba(255, 255, 255, 0.14); }
+.mobileMenu { display: none; position: absolute; top: 54px; right: 8px; flex-direction: column; align-items: stretch; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(8px); border-radius: 16px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2); padding: 12px; gap: 6px; z-index: 1000; min-width: 220px; width: auto; max-width: calc(100vw - 32px); max-height: calc(100vh - 80px); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+[data-theme="dark"] .mobileMenu { background: rgba(24, 28, 34, 0.98); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); }
+.mobileMenuOpen { display: flex; }
+.mobileMenu .navLink, .mobileMenu .navButton, .mobileMenu .mobileUserEmail, .mobileThemeToggle { width: 100%; text-align: left; padding: 10px 12px; font-size: 15px; box-sizing: border-box; }
+.mobileMenu .navButton { justify-content: center; margin-top: 4px; }
+.mobileUserEmail { padding: 10px 12px; word-break: break-word; color: rgba(0, 0, 0, 0.62); font-size: 13px; border-top: 1px solid rgba(0, 0, 0, 0.08); margin-top: 4px; }
+[data-theme="dark"] .mobileUserEmail { color: rgba(255, 255, 255, 0.62); border-top-color: rgba(255, 255, 255, 0.1); }
+.mobileThemeToggle { padding: 4px 12px; display: flex; justify-content: flex-start; }
+/*@keyframes logoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1px); } }*/
+@media (max-width: 1400px) {
+  .navbar {
+    gap: 6px;
+    padding: 7px 10px;
+  }
+
+  /* Keep leftArea (logo) visible but hide the text part */
+  .brandText {
+    display: none;
+  }
+
+  /* Hide inline desktop nav links — they move to the hamburger menu */
+  .navLinks {
+    display: none;
+  }
+
+  /* Hide user email text on mobile to save space */
+  .userEmail {
+    display: none;
+  }
+
+  /* Keep centerArea fully visible — it's the main action bar */
+  .centerArea {
+    max-width: none;
+  }
+
+  /* Make center action buttons a bit more compact on mobile */
+  .centerActions {
+    gap: 2px;
+  }
+
+  .hamburger {
+    display: inline-flex;
+  }
+
+  .rightArea {
+    position: relative;
+  }
+}
+
+@media print { .navbar { display: none; } }
+/* .donateButton {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+margin-left: 12px;
+padding: 6px 12px;
+border-radius: var(--radius-pill);
+background: linear-gradient(135deg, var(--warning), var(--danger));
+color: white;
+font-size: 13px;
+font-weight: 700;
+text-decoration: none;
+transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+box-shadow: 0 2px 6px rgba(255, 59, 48, 0.25);
+border: none;
+cursor: pointer;
+} */
+/* .donateButton:hover {
+transform: translateY(-1px) scale(1.02);
+box-shadow: 0 4px 10px rgba(255, 59, 48, 0.35);
+color: white;
+} */
+
+/* Controls Button Attention Pulse */
+@keyframes controlsPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 122, 255, 0.3); }
+  50% { transform: scale(1.04); box-shadow: 0 0 12px 2px rgba(0, 122, 255, 0.5); }
+}
+@keyframes controlsPulseDark {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(90, 170, 255, 0.25); }
+  50% { transform: scale(1.04); box-shadow: 0 0 12px 2px rgba(90, 170, 255, 0.4); }
+}
+
+.controlsAttention {
+  animation: controlsPulse 2.5s ease-in-out infinite;
+  background: linear-gradient(135deg, rgba(0, 122, 255, 0.1), rgba(0, 122, 255, 0.04));
+  border: 1px solid rgba(0, 122, 255, 0.25);
+  font-weight: 700;
+  will-change: transform, box-shadow;
+}
+
+[data-theme="dark"] .controlsAttention {
+  animation: controlsPulseDark 2.5s ease-in-out infinite;
+  background: linear-gradient(135deg, rgba(90, 170, 255, 0.15), rgba(90, 170, 255, 0.08));
+  border: 1px solid rgba(90, 170, 255, 0.3);
+}
+
+/* Pauses the animation on hover so it doesn't distract during the actual click */
+.controlsAttention:hover {
+  animation-play-state: paused;
+}
+
+/* ── Icon buttons for Privacy (ℹ️) and Terms (©️) ── */
+.iconButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Row that groups Privacy + Terms + ThemeToggle on mobile ── */
+.mobileIconRow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  justify-content: space-around;
+  width: 100%;
+}
+
+
+/* ── Mobile center actions (Controls / Save / Download) ──
+   Hidden by default; revealed at ≤480px where the top
+   centerArea is hidden, so the user still has access to
+   editor actions via the hamburger menu. */
+.mobileCenterActions {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .mobileCenterActions {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.mobileCenterActions button {
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 15px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.045);
+  color: rgba(0, 0, 0, 0.72);
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.15s ease;
+}
+
+[data-theme="dark"] .mobileCenterActions button {
+  background: rgba(255, 255, 255, 0.09);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.mobileCenterActions button:hover {
+  background: rgba(0, 122, 255, 0.09);
+}
+
+[data-theme="dark"] .mobileCenterActions button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 480px) {
+  /* Hide the top bar center actions */
+  .centerArea {
+    display: none;
+  }
+
+  /* Reveal them inside the mobile menu */
+  .mobileCenterActions {
+    display: flex;
+  }
+
+  /* Make the menu wide enough to fit the extra buttons comfortably */
+  .mobileMenu {
+    min-width: 240px;
+  }
+}
+
+.mobileOnly {
+  display: none; /* Hidden on desktop/tablet */
+}
+
+@media (max-width: 480px) {
+  .mobileOnly {
+    display: inline-flex; /* Show on small screens */
+    margin-right: 8px; /* Adds a clean gap between Controls and the Hamburger */
+  }
+}
+
+/* ── Auto-Save Success Animation ── */
+@keyframes saveFlash {
+  0% {
+    transform: scale(1);
+    background: rgba(52, 199, 89, 0.1);
+    box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.4);
+  }
+  20% {
+    transform: scale(1.15);
+    background: rgba(52, 199, 89, 0.25);
+    box-shadow: 0 0 16px 4px rgba(52, 199, 89, 0.3);
+  }
+  100% {
+    transform: scale(1);
+    background: rgba(0, 0, 0, 0.045);
+    box-shadow: 0 0 0 0 rgba(52, 199, 89, 0);
+  }
+}
+
+@keyframes saveFlashDark {
+  0% {
+    transform: scale(1);
+    background: rgba(52, 199, 89, 0.15);
+    box-shadow: 0 0 0 0 rgba(52, 199, 89, 0.4);
+  }
+  20% {
+    transform: scale(1.15);
+    background: rgba(52, 199, 89, 0.3);
+    box-shadow: 0 0 16px 4px rgba(52, 199, 89, 0.3);
+  }
+  100% {
+    transform: scale(1);
+    background: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 0 0 0 rgba(52, 199, 89, 0);
+  }
+}
+
+.saveSuccess {
+  animation: saveFlash 2s ease-out forwards;
+  color: #34c759 !important; /* Forces the green checkmark color */
+  pointer-events: none;      /* Prevents double-clicking while the animation plays */
+}
+
+[data-theme="dark"] .saveSuccess {
+  animation: saveFlashDark 2s ease-out forwards;
+  color: #34c759 !important;
+}

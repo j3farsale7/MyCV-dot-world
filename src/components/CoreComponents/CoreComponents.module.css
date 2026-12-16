@@ -1,0 +1,172 @@
+/* src/components/CoreComponents/CoreComponents.module.css */
+.coreTheme {
+  --core-body-size: 13px;
+  --core-line-height: 1.35;
+  --core-radius-sm: 6px;
+  --core-radius-pill: 999px;
+  --core-hover-bg: var(--bg-tertiary);
+  --core-primary-bg: rgba(0, 122, 255, 0.09);
+  --core-primary-bg-hover: rgba(0, 122, 255, 0.15);
+  --core-primary-text: var(--primary);
+  --core-danger-bg: rgba(255, 59, 48, 0.09);
+  --core-danger-bg-hover: rgba(255, 59, 48, 0.15);
+  --core-danger-text: var(--danger);
+  --core-success-bg: rgba(52, 199, 89, 0.09);
+  --core-success-bg-hover: rgba(52, 199, 89, 0.15);
+  --core-success-text: var(--success);
+  --core-control-transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.clickable { cursor: pointer; }
+.hoverSurface { transition: background 0.15s ease; }
+.hoverSurface:hover { background: var(--core-hover-bg); border-radius: var(--core-radius-sm); }
+
+.controlButton {
+  border: none;
+  outline: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: auto;
+  height: auto;
+  min-height: 34px;
+  font: inherit;
+  line-height: 1.35;
+  border-radius: var(--core-radius-pill);
+  padding: 0 var(--space-4);
+  font-weight: 600;
+  font-size: 13px;
+  transition: var(--core-control-transition);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.controlButton:active {
+  transform: scale(0.96);
+}
+
+.controlButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.buttonIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.buttonLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Solid Variants ── */
+.primaryButton {
+  background: var(--primary);
+  color: var(--text-on-primary);
+  box-shadow: none;
+}
+.primaryButton:hover {
+  background: var(--primary-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.successButton {
+  background: var(--success);
+  color: var(--success-text);
+  box-shadow: none;
+}
+.successButton:hover {
+  filter: brightness(1.1);
+  box-shadow: var(--shadow-md);
+}
+
+.dangerButton {
+  background: var(--danger);
+  color: var(--text-on-primary);
+  box-shadow: none;
+}
+.dangerButton:hover {
+  background: var(--danger-hover);
+  box-shadow: var(--shadow-md);
+}
+
+/* ── Outline Variants ── */
+.outlinePrimaryButton {
+  background: transparent;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  box-shadow: none;
+}
+.outlinePrimaryButton:hover {
+  background: var(--primary);
+  color: var(--text-on-primary);
+}
+
+.outlineDangerButton {
+  background: transparent;
+  color: var(--danger);
+  border: 1.5px solid var(--danger);
+  box-shadow: none;
+}
+.outlineDangerButton:hover {
+  background: var(--danger);
+  color: var(--text-on-primary);
+}
+
+.outlineSubtleButton {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1.5px solid var(--border-default);
+  box-shadow: none;
+}
+.outlineSubtleButton:hover {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border-color: var(--text-tertiary);
+}
+
+/* ── Sizes ── */
+.compactButton {
+  padding: 0 var(--space-2);
+  min-height: 28px;
+  font-size: 12px;
+  gap: 4px;
+}
+
+.iconOnlyButton {
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  border-radius: var(--core-radius-sm);
+  gap: 0;
+}
+
+/* ── Shake Animation for Danger Icons ── */
+@keyframes iconShake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-10deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-6deg); }
+  80% { transform: rotate(6deg); }
+}
+
+.shakeOnHover:hover .buttonIcon {
+  animation: iconShake 0.4s ease-in-out;
+}
+
+.shakeOnHover:hover {
+  background: var(--core-danger-bg-hover) !important;
+  border-color: var(--danger) !important;
+  color: var(--danger) !important;
+}

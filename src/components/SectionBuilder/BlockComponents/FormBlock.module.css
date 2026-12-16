@@ -1,0 +1,222 @@
+/* src/components/SectionBuilder/BlockComponents/FormBlock.module.css */
+.formBlock {
+  --block-gap: var(--space-2);
+  --block-radius: var(--radius-md);
+  --block-card-bg: var(--depth-1);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-3);
+  border-radius: var(--block-radius);
+  background: var(--block-card-bg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-default);
+  position: relative;
+}
+
+.formBlock[data-block-type='textBlock'],
+.formBlock[data-block-type='listBlock'] {
+  padding: var(--space-3);
+}
+
+.formBlock[data-block-type='identityBlock'] {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  padding: 0;
+}
+
+.blockHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  /* position: relative;  */
+}
+
+.formBlock[data-block-type='identityBlock'] .blockHeader {
+  display: none;
+}
+
+.blockTitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  padding-right: 80px; /* leave room for the absolutely positioned remove button */
+}
+
+.blockActions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ── Remove Block Button (Top Right Corner) ── */
+.removeBlockButton {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  z-index: 2;
+}
+
+.rowList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.compactRowList {
+  gap: var(--space-2);
+}
+
+.rowSlot {
+  min-width: 0;
+}
+
+.identityLayout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 100%;
+  min-width: 0;
+}
+
+.identityMainRows {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.emptyBlock {
+  margin: 0;
+  padding: var(--space-2);
+  color: var(--text-secondary);
+  background: var(--depth-2);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+
+.textLayout,
+.listLayout,
+.standardLayout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--block-gap);
+}
+
+.toolbar {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-default);
+}
+
+.toolbarTitle {
+  margin: 0 0 var(--space-2);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.toolbarActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .identityLayout {
+    flex-direction: column;
+    gap: var(--space-3);
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+
+  .removeBlockButton {
+    position: relative;
+    top: auto;
+    right: auto;
+  }
+
+  .blockHeader {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* Drag wrapper: keep the drag handle on the left, editor fills the rest */
+.rowDragWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.rowDragHandle {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-xs);
+  color: var(--text-tertiary);
+  background: transparent;
+  cursor: grab;
+  font-weight: 700;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  margin-top: 1px; /* align with the first line of text */
+    touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.rowDragHandle:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border-color: var(--primary);
+}
+
+.rowDragHandle:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+  border-style: dashed;
+}
+
+/* Ensure the editor inside the wrapper grows to fill space */
+.rowDragWrapper .rowEditorContent {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Row being dragged (applied via inline style, but keep a class) */
+.rowDragging {
+  opacity: 0.6;
+}
+
+.blockDragHandle {
+  cursor: grab;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  color: var(--text-tertiary);
+  transition: all 0.15s ease;
+}
+
+.blockDragHandle:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}

@@ -1,0 +1,1 @@
+export type { DividerMode } from '@/components/ResumeData/resumeLayoutTypes';

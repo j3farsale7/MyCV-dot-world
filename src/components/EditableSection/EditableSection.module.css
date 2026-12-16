@@ -1,0 +1,19 @@
+.editableSection {
+  --editable-section-radius-sm: var(--core-radius-sm, 6px);
+  --editable-section-outline: 0 0 0 2px rgba(0, 122, 255, 0.16);
+
+  width: 100%;
+  min-width: 0;
+}
+
+.editableSection[data-mode='view'] {
+  border-radius: var(--editable-section-radius-sm);
+}
+
+.editableSection[data-mode='edit'] {
+  border-radius: var(--editable-section-radius-sm);
+}
+
+.editableSection[data-mode='edit']:focus-within {
+  box-shadow: var(--editable-section-outline);
+}

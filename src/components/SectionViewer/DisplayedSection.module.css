@@ -1,0 +1,83 @@
+/* src/components/SectionViewer/DisplayedSection.module.css */
+.displayedSection { width: 100%; font-size: 13px; line-height: 1.45; color: var(--text-primary); }
+.sectionHeader { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.sectionTitle { margin: 0 0 var(--space-1); font-size: 18px; line-height: 1.2; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-primary); }
+.blockList { display: flex; flex-direction: column; gap: 16px; }
+.block { display: block; }
+.row { display: block; }
+.identityRow { display: flex; align-items: stretch; justify-content: space-between; gap: 20px; }
+.identityText { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.identityPhotoColumn { flex-shrink: 0; display: flex; align-items: flex-start; justify-content: center; }
+.identityName { margin: 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; font-size: 32px; line-height: 1.15; font-weight: 700; color: var(--text-primary); }
+.identityAgeLine, .identityContactLine { margin: 4px 0 0; font-size: 13px; line-height: 1.45; color: var(--text-secondary); }
+.titleLine { margin: 0; font-size: 15px; line-height: 1.35; font-weight: 600; color: var(--text-primary); }
+.titlePrimary, .titleSecondary { font: inherit; }
+.titleSecondaryStrong { font-weight: 700; }
+.metaLine { margin: 2px 0 6px; font-size: 13px; line-height: 1.35; color: var(--text-secondary); }
+.textBlock { margin: 0; font-size: 13px; line-height: 1.45; color: var(--text-primary); }
+.bulletList { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.45; color: var(--text-primary); }
+.bulletList li { margin-bottom: 2px; }
+.infoLine, .languageLine { margin: 0 0 3px; font-size: 13px; line-height: 1.45; color: var(--text-primary); }
+.infoLabel { font-weight: 600; color: var(--text-secondary); }
+.linkLine { margin: 4px 0 0; font-size: 13px; line-height: 1.35; word-break: break-word; }
+.link { color: var(--primary); text-decoration: none; }
+.link:hover { text-decoration: underline; }
+.photo { object-fit: cover; display: block; border-radius: 10px;}
+.photoMini { width: 76px; height: 76px; }
+.photoMedium { width: 112px; height: 112px; }
+.photoMax { width: 150px; height: 150px; }
+.divider { margin-top: var(--space-3); border: none; border-top: 1px solid var(--border-default); }
+@media (max-width: 720px) {
+/* Removed flex-direction: column-reverse so photo stays on the right on mobile */
+.identityName { font-size: 26px; }
+}
+
+/* Tags Row */
+.tagsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 113, 227, 0.08);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  border: 1px solid rgba(0, 113, 227, 0.2);
+  white-space: nowrap;
+}
+
+/* Title + Date inline row */
+.titleDateRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.titleDate {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Subtitle + Location inline row */
+.subtitleLocationRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.titleLocation {
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}

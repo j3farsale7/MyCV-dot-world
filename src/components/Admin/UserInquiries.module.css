@@ -1,0 +1,91 @@
+/* src/components/Admin/UserInquiries.module.css */
+.tabs {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-default);
+  padding-bottom: 1px;
+}
+
+.tabButton {
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.tabButton:hover {
+  color: var(--text-primary);
+}
+
+.tabActive {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.tableContainer {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-default);
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th {
+  text-align: left;
+  padding: 14px 20px;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.table td {
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-default);
+  color: var(--text-primary);
+}
+
+.table tr:hover td {
+  background: var(--bg-primary);
+}
+
+.emailCell {
+  font-family: monospace;
+  background: var(--bg-tertiary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.idCell {
+  font-family: monospace;
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.statusOk { background: rgba(52, 199, 89, 0.1); color: #34c759; }
+.statusWarn { background: rgba(255, 149, 0, 0.1); color: #ff9500; }
+.statusDanger { background: rgba(255, 59, 48, 0.1); color: #ff3b30; }
+
+@media (max-width: 768px) {
+  .tableContainer { overflow-x: auto; }
+}

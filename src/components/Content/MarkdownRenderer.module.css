@@ -1,0 +1,21 @@
+/* src/components/Content/MarkdownRenderer.module.css */
+.markdownBody {
+  background: var(--bg-elevated);
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+.markdownBody h1, .markdownBody h2, .markdownBody h3 {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+}
+.markdownBody p {
+  margin-bottom: var(--space-2);
+}
+.markdownBody ul, .markdownBody ol {
+  margin-bottom: var(--space-2);
+  padding-left: var(--space-4);
+}

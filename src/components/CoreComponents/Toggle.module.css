@@ -1,0 +1,105 @@
+.toggle {
+  --toggle-gap: 8px;
+  --toggle-padding-block: 3px;
+  --toggle-padding-inline-start: 3px;
+  --toggle-padding-inline-end: 6px;
+
+  --toggle-track-width: 34px;
+  --toggle-track-height: 20px;
+  --toggle-track-bg: rgba(0, 0, 0, 0.12);
+  --toggle-track-bg-checked: rgb(0, 122, 255);
+  --toggle-track-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 1px 2px rgba(0, 0, 0, 0.06);
+  --toggle-track-shadow-checked: inset 0 0 0 1px rgba(0, 80, 180, 0.12),
+    0 1px 2px rgba(0, 122, 255, 0.18);
+
+  --toggle-thumb-size: 16px;
+  --toggle-thumb-offset: 2px;
+  --toggle-thumb-translate-x: 14px;
+  --toggle-thumb-bg: rgba(255, 255, 255, 0.96);
+  --toggle-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.18),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+
+  --toggle-label-weight: 500;
+  --toggle-disabled-opacity: 0.45;
+  --toggle-focus-shadow: 0 0 0 2px rgba(0, 122, 255, 0.252);
+  --toggle-active-scale: 0.98;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--toggle-gap);
+
+  color: inherit;
+  background: transparent;
+
+  padding: var(--toggle-padding-block) var(--toggle-padding-inline-end)
+    var(--toggle-padding-block) var(--toggle-padding-inline-start);
+}
+
+.toggle:hover {
+  background: var(--core-hover-bg, rgba(0, 0, 0, 0.027));
+}
+
+.toggle:focus-visible {
+  box-shadow: var(--toggle-focus-shadow);
+}
+
+.toggle:active {
+  transform: scale(var(--toggle-active-scale));
+}
+
+.toggle:disabled {
+  cursor: not-allowed;
+  opacity: var(--toggle-disabled-opacity);
+}
+
+.track {
+  position: relative;
+  width: var(--toggle-track-width);
+  height: var(--toggle-track-height);
+  flex: 0 0 auto;
+
+  border-radius: var(--core-radius-pill, 999px);
+  background: var(--toggle-track-bg);
+  box-shadow: var(--toggle-track-shadow);
+
+  transition: var(
+    --core-control-transition,
+    background 0.15s ease,
+    box-shadow 0.15s ease,
+    transform 0.1s ease
+  );
+}
+
+.thumb {
+  position: absolute;
+  top: var(--toggle-thumb-offset);
+  left: var(--toggle-thumb-offset);
+
+  width: var(--toggle-thumb-size);
+  height: var(--toggle-thumb-size);
+
+  border-radius: 50%;
+  background: var(--toggle-thumb-bg);
+  box-shadow: var(--toggle-thumb-shadow);
+
+  transition: transform 0.15s ease, background 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.checked .track {
+  background: var(--toggle-track-bg-checked);
+  box-shadow: var(--toggle-track-shadow-checked);
+}
+
+.checked .thumb {
+  transform: translateX(var(--toggle-thumb-translate-x));
+}
+
+.label {
+  font-size: var(--core-body-size, 13px);
+  line-height: var(--core-line-height, 1.35);
+  font-weight: var(--toggle-label-weight);
+  color: inherit;
+  user-select: none;
+}

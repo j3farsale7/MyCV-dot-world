@@ -1,0 +1,38 @@
+name: mycv-dev-q5
+
+services:
+  mongo-q5:
+    image: mongo:7
+    container_name: mycv-dev-mongo-q5
+    restart: unless-stopped
+    env_file:
+      - .env.selfhost
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MYCV_MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MYCV_MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGODB_DB}
+      MYCV_MONGO_APP_USER: ${MYCV_MONGO_APP_USER}
+      MYCV_MONGO_APP_PASSWORD: ${MYCV_MONGO_APP_PASSWORD}
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - ./data/dev-mongo/db:/data/db
+      - ./data/dev-mongo/configdb:/data/configdb
+      - ./mongo/init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - mycv_dev-q5
+
+  mailpit-q5:
+    image: axllent/mailpit:latest
+    container_name: mycv-dev-mailpit-q5
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:1025:1025"
+    networks:
+      - mycv_dev-q5
+
+networks:
+  mycv_dev-q5:
+    name: mycv_dev-q5
+    driver: bridge

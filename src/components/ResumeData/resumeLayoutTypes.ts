@@ -1,0 +1,1 @@
+export type DividerMode = 'all' | 'firstOnly' | 'none';

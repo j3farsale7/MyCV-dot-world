@@ -1,0 +1,195 @@
+/* src/components/PageComponents/EditableResume/PageFlow/ResumePagedView.module.css */
+/* ── Mobile Viewport Scaling Wrapper ── */
+.mobileViewportWrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: auto; /* ← Allow horizontal scroll after zoom */
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobileViewportWrapper[data-mobile="true"] {
+  overflow-x: auto;
+  overflow-y: visible;
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-overflow-scrolling: touch;
+  padding: var(--space-2);
+}
+
+.mobileViewportWrapper[data-mobile="true"] .resumePages {
+  transform: scale(var(--mobile-scale, 1));
+  transform-origin: top center;
+  width: var(--mobile-page-width, 794px);
+  /* margin: 0 auto; */
+  overflow: visible;
+  /* Ensure scaled content doesn't get clipped by parent */
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Compensate for scaled height in document flow */
+.mobileViewportWrapper[data-mobile="true"] {
+  min-height: calc(
+    (var(--mobile-page-height, 1123px) * var(--mobile-scale, 1) + 16px) * var(--mobile-page-count, 1)
+  );
+}
+
+/* Compensate for scaled height so document flow isn't broken */
+.mobileViewport-wrapper[data-mobile="true"] {
+  height: calc(
+    (var(--mobile-page-height, 1123px) * var(--mobile-scale, 1) + 16px) * var(--mobile-page-count, 1)
+  );
+}
+
+
+.resumePages {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-6) 0;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+
+.resumePage {
+  --resume-page-width: 210mm;
+  --resume-page-height: 297mm;
+  --resume-page-margin: 18mm;
+  position: relative;
+  width: var(--resume-page-width);
+  height: var(--resume-page-height);
+  /* margin: 0 auto; */
+  box-sizing: border-box;
+  padding: var(--resume-page-margin);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  transform-origin: top center;
+  transition: background var(--transition-medium), color var(--transition-medium);
+}
+
+.resumePageContent {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.sectionSlot {
+  outline: none;
+  cursor: pointer;
+  min-height: 40px;
+}
+
+.sectionSlot:focus-visible {
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px var(--border-focus);
+}
+
+.pageNumber {
+  position: absolute;
+  right: 10mm;
+  bottom: 7mm;
+  color: var(--text-tertiary);
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.measurementLayer {
+  position: fixed;
+  left: -100000px;
+  top: 0;
+  z-index: -1;
+  width: 210mm;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.measurementProbePage {
+  width: 210mm;
+  height: 297mm;
+  box-sizing: border-box;
+  padding: 18mm;
+  overflow: hidden;
+}
+
+.measurementProbeContent {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.measurementList {
+  width: calc(210mm - 18mm - 18mm);
+  box-sizing: border-box;
+}
+
+.measurementItem {
+  width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+@media print {
+  .resumePages {
+    display: block;
+    width: 100%;
+    gap: 0;
+    padding: 0;
+    overflow: visible;
+  }
+  .resumePage {
+    width: var(--resume-page-width);
+    height: var(--resume-page-height);
+    margin: 0;
+    box-shadow: none;
+    border-radius: 0;
+    break-after: page;
+    page-break-after: always;
+  }
+  .pageNumber {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .resumePages {
+    /* A4 Portal Viewport */
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: var(--space-4) var(--space-2);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y pinch-zoom;
+    gap: var(--space-4);
+    background: transparent;
+  }
+  .resumePage {
+    /* Exact physical A4 size, centered like a card */
+    margin: var(--space-4) auto;
+    transform: none !important;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-default);
+  }
+}
+
+
+.mobileViewportWrapper {
+  overflow: visible !important;
+  padding: 12px; /* Prevents the scaled corners from touching the screen edges */
+}

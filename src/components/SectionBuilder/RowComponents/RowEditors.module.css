@@ -1,0 +1,335 @@
+/* src/components/SectionBuilder/RowComponents/RowEditors.module.css */
+.rowEditor {
+  --row-gap: var(--space-2);
+  --row-muted-text: var(--text-secondary);
+  width: 100%;
+  min-width: 0;
+}
+
+.rowWithRemove {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--row-gap);
+  align-items: start;
+  /* background: var(--bg-tertiary); */ background: var(--depth-2);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  padding-right: calc(var(--space-3) + 40px);
+  position: relative;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.rowWithRemove:hover {
+  border-color: rgba(255, 59, 48, 0.3);
+  box-shadow: 0 2px 8px rgba(255, 59, 48, 0.08);
+}
+
+.rowWithRemove > :last-child {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-2);
+}
+
+.rowEditorContent {
+  min-width: 0;
+}
+
+.titleGrid, .infoGrid, .languageGrid, .linkGrid {
+  display: grid;
+  gap: var(--row-gap);
+  min-width: 0;
+}
+
+.titleGrid { grid-template-columns: 1fr 1fr; }
+.infoGrid { grid-template-columns: 0.6fr 1.4fr; }
+.languageGrid { grid-template-columns: 1fr 0.7fr; }
+.linkGrid { grid-template-columns: 0.7fr 1.3fr; }
+
+.dateGrid {
+  display: grid;
+  grid-template-columns: minmax(100px, 150px) minmax(100px, 150px) auto;
+  gap: var(--row-gap);
+  align-items: center;
+  min-width: 0;
+}
+
+.locationGrid {
+  display: grid;
+  grid-template-columns: 1fr 0.6fr 0.8fr auto;
+  gap: var(--row-gap);
+  align-items: center;
+  min-width: 0;
+}
+
+.textGrid {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.nameGrid {
+  display: grid;
+  grid-template-columns: 0.4fr 1fr 1fr 1fr;
+  gap: var(--row-gap);
+  align-items: center;
+  min-width: 0;
+}
+
+.nameGridWithoutMiddle {
+  grid-template-columns: 0.4fr 1fr auto 1fr;
+}
+
+.middleNameField {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--row-gap);
+  align-items: center;
+}
+
+.ageGrid {
+  display: grid;
+  grid-template-columns: minmax(100px, 150px);
+  gap: var(--row-gap);
+  align-items: center;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr 0.8fr 0.8fr 1.1fr;
+  gap: var(--row-gap);
+  align-items: center;
+  min-width: 0;
+}
+
+.contactLinks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+  margin-top: var(--row-gap);
+}
+
+.contactLinkRow {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr auto;
+  gap: var(--row-gap);
+  align-items: center;
+}
+
+.bulletListEditor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+}
+
+.bulletEditorList {
+  margin: 0;
+  padding-left: 24px; /* Gives the bullet enough room to breathe */
+  list-style: disc;   /* Brings back the native bullet point */
+}
+
+/* Styles the actual bullet dot */
+.bulletEditorList li::marker {
+  color: var(--text-tertiary);
+  font-size: 16px;
+}
+
+.bulletEditorItem {
+  margin-bottom: 8px;
+  padding-left: 2px; /* Slight nudge so the box aligns nicely with the text */
+}
+
+.bulletItemLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  /* background: var(--bg-elevated); */
+  background: var(--depth-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.bulletItemLayout:hover {
+  border-color: var(--warning);
+  box-shadow: 0 1px 4px rgba(255, 149, 0, 0.1);
+}
+
+.bulletItemLayout:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.15);
+}
+
+.bulletRemoveButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.bulletRemoveButton:hover {
+  background: rgba(255, 149, 0, 0.1);
+  border-color: var(--warning);
+  color: var(--warning);
+  transform: scale(1.05);
+}
+
+.bulletRemoveButton:active {
+  transform: scale(0.95);
+}
+
+.bulletAction {
+  margin-top: 4px;
+  align-self: flex-start;
+}
+
+.bulletTextarea {
+  min-height: 28px;
+  height: 28px;
+  resize: none;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 4px 0;
+  width: 100%;
+}
+
+.bulletTextarea:focus {
+  outline: none;
+}
+
+.bulletTextarea::placeholder {
+  color: var(--text-tertiary);
+}
+
+.photoRowGrid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--row-gap);
+}
+
+.mutedNote {
+  margin: 0;
+  color: var(--row-muted-text);
+  font-size: 12px;
+}
+
+/* ── Minus-style remove button (for middle name, etc.) ── */
+.minusRemoveButton:hover {
+  background: rgba(255, 149, 0, 0.1) !important;
+  border-color: var(--warning) !important;
+  color: var(--warning) !important;
+}
+
+/* ── Mobile Responsive ── */
+@media (max-width: 720px) {
+  .rowWithRemove {
+    grid-template-columns: 1fr;
+    padding: var(--space-3);
+    padding-bottom: calc(var(--space-3) + 40px);
+  }
+
+  .rowWithRemove > :last-child {
+    position: absolute;
+    top: auto;
+    bottom: var(--space-2);
+    right: var(--space-2);
+  }
+
+  .titleGrid,
+  .dateGrid,
+  .locationGrid,
+  .infoGrid,
+  .languageGrid,
+  .linkGrid,
+  .nameGrid,
+  .nameGridWithoutMiddle,
+  .middleNameField,
+  .ageGrid,
+  .contactGrid,
+  .contactLinkRow {
+    grid-template-columns: 1fr;
+  }
+
+  .bulletItemLayout {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  /* Ensure inputs pop against the row card background */
+  .rowWithRemove :global(.input),
+  .rowWithRemove :global(.textarea),
+  .rowWithRemove :global(.select) {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-color: var(--border-default);
+  }
+
+  .rowWithRemove :global(.input:focus),
+  .rowWithRemove :global(.textarea:focus),
+  .rowWithRemove :global(.select:focus) {
+    background: var(--bg-elevated);
+    border-color: var(--border-focus);
+  }
+
+  .rowWithRemove :global(.photoPlaceholder) {
+    background: var(--bg-secondary);
+    border-color: var(--border-default);
+    color: var(--text-secondary);
+  }
+}
+
+.tagsEditor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+}
+
+.tagsInput {
+  width: 100%;
+}
+
+.titleDateGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.subtitleLocationGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.tagsInputField {
+  width: 100%;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xs);
+  padding: var(--space-1) var(--space-2);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 13px;
+  line-height: 1.4;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.tagsInputField:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.15);
+}

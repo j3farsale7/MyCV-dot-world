@@ -1,0 +1,87 @@
+/* src/components/Admin/SecurityPanel.module.css */
+.securityLayout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+@media (max-width: 900px) {
+  .securityLayout { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-default);
+  padding: var(--space-4);
+}
+
+.cardTitle {
+  margin: 0 0 var(--space-3);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.alertList {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alertItem {
+  padding: 10px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-md);
+  border-left: 3px solid #ff9500;
+  font-size: 13px;
+}
+
+.alertItem.resolved {
+  border-left-color: #34c759;
+  opacity: 0.7;
+}
+
+.blockForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: var(--space-3);
+}
+
+.blockForm input, .blockForm select {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.blockTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.blockTable th, .blockTable td {
+  padding: 8px;
+  border-bottom: 1px solid var(--border-default);
+  text-align: left;
+}
+
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: var(--primary);
+  color: white;
+}
+
+.btn:hover { opacity: 0.9; }
+.btnDanger { background: #ff3b30; }
+.btnSmall { padding: 4px 8px; font-size: 12px; }

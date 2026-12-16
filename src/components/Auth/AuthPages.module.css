@@ -1,0 +1,71 @@
+.page { min-height: calc(100vh - 54px); display: grid; place-items: center; padding: var(--space-6); background: var(--bg-primary); }
+.card {
+  width: min(100%, 460px); box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-4);
+  padding: var(--space-5); border-radius: var(--radius-lg); background: var(--bg-elevated);
+  border: 1px solid var(--border-default); box-shadow: var(--shadow-lg);
+}
+.brand { display: flex; align-items: center; gap: var(--space-3); }
+.logoMark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: var(--radius-md); background: var(--primary); color: var(--text-on-primary); font-weight: 800; letter-spacing: 0.04em; font-size: 20px; }
+.title { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; color: var(--text-primary); }
+.description { margin: 0; color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+.form { display: flex; flex-direction: column; gap: var(--space-3); }
+.field { display: flex; flex-direction: column; gap: var(--space-1); color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.field input {
+  width: 100%; box-sizing: border-box; border: 1px solid var(--border-default); outline: none;
+  border-radius: var(--radius-md); background: var(--bg-tertiary); color: var(--text-primary);
+  padding: var(--space-2) var(--space-3); font-size: 14px; transition: all var(--transition-fast);
+}
+.field input:focus { background: var(--bg-elevated); border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15); }
+
+.submitButton, .secondaryButton {
+  border: none; outline: none; cursor: pointer; border-radius: var(--radius-pill);
+  padding: var(--space-2) var(--space-4); font: inherit; font-weight: 600; font-size: 14px;
+  transition: all var(--transition-fast); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.submitButton { background: var(--primary); color: var(--text-on-primary); }
+.submitButton:hover { background: var(--primary-hover); }
+.secondaryButton { background: var(--bg-tertiary); color: var(--text-secondary); border: 1px solid var(--border-default); }
+.secondaryButton:hover { background: var(--bg-elevated); color: var(--text-primary); }
+
+.notice { padding: var(--space-3); border-radius: var(--radius-md); background: rgba(52, 199, 89, 0.1); color: var(--success); }
+.notice h2 { margin: 0 0 var(--space-1); font-size: 16px; }
+.errorNotice { padding: var(--space-3); border-radius: var(--radius-md); background: rgba(255, 59, 48, 0.1); color: var(--danger); }
+.errorNotice h2 { margin: 0 0 var(--space-1); font-size: 16px; }
+.helperText { margin: 0; color: var(--text-tertiary); font-size: 12px; }
+.footerActions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.footerActions a { color: var(--primary); font-size: 13px; font-weight: 600; text-decoration: none; }
+.footerActions a:hover { text-decoration: underline; }
+
+/* Added for Terms checkbox and locked button states */
+.checkboxField {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: var(--space-1);
+  cursor: pointer;
+}
+.checkboxField input { 
+  margin: 0; 
+  width: auto; 
+  height: 16px; 
+  cursor: pointer; 
+  accent-color: var(--primary); 
+}
+.checkboxField a { 
+  color: var(--primary); 
+  text-decoration: underline; 
+}
+.checkboxField a:hover { 
+  color: var(--primary-hover); 
+}
+.lockedButton {
+  background: var(--text-tertiary) !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+.lockedButton:hover {
+  background: var(--text-tertiary) !important;
+}

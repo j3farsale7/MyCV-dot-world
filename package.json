@@ -1,0 +1,52 @@
+{
+  "name": "mycv",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@auth/mongodb-adapter": "^3.11.2",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@sparticuz/chromium": "148.0.0",
+    "@vercel/blob": "^2.9.0",
+    "@whiskeysockets/baileys": "^7.0.0-rc13",
+    "html-to-docx": "^1.8.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.16.0",
+    "mongodb": "^6.21.0",
+    "next": "16.2.4",
+    "next-auth": "^5.0.0-beta.31",
+    "nodemailer": "^7.0.13",
+    "pino": "^10.3.1",
+    "puppeteer-core": "25.0.4",
+    "qrcode": "^1.5.4",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-easy-crop": "^5.5.7",
+    "react-markdown": "^9.1.0",
+    "react-zoom-pan-pinch": "^4.0.3",
+    "recharts": "^2.15.4",
+    "remark-gfm": "^4.0.1",
+    "sharp": "^0.34.5",
+    "uuid": "^11.0.5"
+  },
+  "devDependencies": {
+    "@types/html-to-docx": "^1.8.1",
+    "@types/node": "^20",
+    "@types/nodemailer": "^8.0.0",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/uuid": "^10.0.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.4",
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,72 @@
+name: mycv-selfhost-q5
+services:
+  app-q5:
+    image: mycv-app-q5
+    container_name: mycv-app-q5
+    restart: unless-stopped
+    env_file:
+      - .env.selfhost
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      HOSTNAME: 0.0.0.0
+      # Ensure this matches the service name 'mongo-q5'
+      MONGODB_URI: mongodb://${MYCV_MONGO_APP_USER}:${MYCV_MONGO_APP_PASSWORD}@mongo-q5:27017/${MONGODB_DB}?authSource=${MONGODB_DB}
+    depends_on:
+      mongo-q5:
+        condition: service_healthy
+    volumes:
+      - ./data/uploads:/app/data/uploads
+      - ./data/whatsapp-auth:/app/data/whatsapp-auth
+      - ./tmp/exports:/app/tmp/exports
+      - ./logs:/app/logs
+    # Bind strictly to localhost on port 3001 so only the host-networked NPM can reach it
+    ports:
+      - "127.0.0.1:3001:3001"
+    networks:
+      - mycv_internal-q5
+
+  mongo-q5:
+    image: mongo:7
+    container_name: mycv-mongo-q5
+    restart: unless-stopped
+    env_file:
+      - .env.selfhost
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MYCV_MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MYCV_MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGODB_DB}
+      MYCV_MONGO_APP_USER: ${MYCV_MONGO_APP_USER}
+      MYCV_MONGO_APP_PASSWORD: ${MYCV_MONGO_APP_PASSWORD}
+    volumes:
+      - ./data/mongo/db:/data/db
+      - ./data/mongo/configdb:/data/configdb
+      - ./mongo/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "mongosh --quiet --username \"$${MONGO_INITDB_ROOT_USERNAME}\" --password \"$${MONGO_INITDB_ROOT_PASSWORD}\" --authenticationDatabase admin --eval \"db.adminCommand({ ping: 1 }).ok\" | grep 1"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks:
+      - mycv_internal-q5
+
+  nginx-proxy-manager-q5:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: mycv-nginx-proxy-manager-q5
+    restart: unless-stopped
+    # Bypasses Docker NAT, binds directly to VPS ports 80, 443, 81 and preserves real IPs
+    network_mode: host
+    volumes:
+      - ./data/nginx-proxy-manager/data:/data
+      - ./data/nginx-proxy-manager/letsencrypt:/etc/letsencrypt
+    depends_on:
+      - app-q5
+
+networks:
+  mycv_internal-q5:
+    name: mycv_internal-q5
+    driver: bridge
